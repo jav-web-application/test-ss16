@@ -10,12 +10,7 @@ public class Wallet {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private BigDecimal balance; // Dùng BigDecimal để tránh sai số khi tính tiền
-
-    // Quan hệ 1-N: Một ví có nhiều biên lai
-    // fetch = LAZY: Trì hoãn tải (Câu 3a)
-    // cascade = ALL: Xóa dây chuyền (Câu 3b)
+    private BigDecimal balance;
     @OneToMany(mappedBy = "wallet", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<TransactionHistory> transactions;
 

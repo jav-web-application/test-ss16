@@ -24,8 +24,6 @@ public class WalletController {
             walletService.transferMoney(from, to, amount);
             return "Chuyển tiền thành công!";
         } catch (Exception e) {
-            // Khi có lỗi, hệ thống đã rollback nhờ @Transactional ở Service
-            // Chúng ta ghi log và báo lỗi về cho người dùng
             walletService.saveSystemLog("Lỗi chuyển tiền: " + e.getMessage());
             return "Giao dịch thất bại: " + e.getMessage();
         }

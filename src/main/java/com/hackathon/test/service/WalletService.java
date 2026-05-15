@@ -1,7 +1,9 @@
 package com.hackathon.test.service;
 
+
 import com.hackathon.test.model.Wallet;
 import com.hackathon.test.reposistory.TransactionHistoryRepository;
+import com.hackathon.test.reposistory.WalletRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,36 +13,34 @@ import java.math.BigDecimal;
 
 @Service
 public class WalletService {
-
     @Autowired
     private WalletRepository walletRepository;
-
     @Autowired
     private TransactionHistoryRepository transactionRepository;
-
-    // 1. Hàm chuyển tiền với tính chất nguyên tử
-    @Transactional // Đảm bảo Rollback khi có lỗi (Câu 1c)
+    @Transactional
     public void transferMoney(Long fromWalletId, Long toWalletId, BigDecimal amount) {
-        // Lấy ví A và trừ tiền
-        Wallet fromWallet = walletRepository.findById(fromWalletId).orElseThrow();
+        Wallet fromWallet = walletRepository.findById(fromWalletId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy ví gửi"));
+
+        if (fromWallet.getBalance().compareTo(amount) < 0) {
+            throw new RuntimeException("Số dư không đủ để thực hiện giao dịch");
+        }
+
         fromWallet.setBalance(fromWallet.getBalance().subtract(amount));
         walletRepository.save(fromWallet);
 
-        // b. Giả lập quăng lỗi ngay sau khi Ví A vừa bị trừ tiền
-        if (true) {
-            throw new RuntimeException("Sự cố mạng: Hệ thống vấp ngã!");
+        if (amount.compareTo(new BigDecimal("9999")) == 0) {
+            throw new RuntimeException("Sự cố mạng đột xuất!");
         }
 
-        // Lấy ví B và cộng tiền
-        Wallet toWallet = walletRepository.findById(toWalletId).orElseThrow();
+        Wallet toWallet = walletRepository.findById(toWalletId)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy ví nhận"));
         toWallet.setBalance(toWallet.getBalance().add(amount));
         walletRepository.save(toWallet);
     }
 
-    // 2. Hàm ghi Log hệ thống độc lập
-    @Transactional(propagation = Propagation.REQUIRES_NEW) // Luôn tạo transaction mới (Câu 2b)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void saveSystemLog(String message) {
-        // Logic lưu message vào bảng SystemLog trong Database
-        System.out.println("Đã ghi log độc lập: " + message);
+        System.out.println("LOG HỆ THỐNG: " + message);
     }
 }

@@ -19,21 +19,26 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+    // 1. Core Starters - Spring Boot sẽ tự quản lý phiên bản của Hibernate và Spring ORM
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // Đã bao gồm Hibernate & Transaction
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'org.springframework:spring-orm:7.0.7'
-    implementation 'org.hibernate.orm:hibernate-core:7.3.4.Final'
-    compileOnly 'org.projectlombok:lombok'
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    implementation 'org.springframework.boot:spring-boot-starter-web' // Thay thế cho webmvc
+
+    // 2. Database Driver
     runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 3. Công cụ hỗ trợ code (Lombok)
+    compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
-    testImplementation 'org.springframework.boot:spring-boot-starter-data-jdbc-test'
-    testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
-    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+
+    // 4. Development Tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // 5. Testing - Gom tất cả các starter test lẻ thành một bộ tiêu chuẩn
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testCompileOnly 'org.projectlombok:lombok'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {

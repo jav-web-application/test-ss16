@@ -13,7 +13,7 @@ public class TransactionHistory {
     private BigDecimal amount;
 
     @ManyToOne
-    @JoinColumn(name = "wallet_id") // Tên cột khóa ngoại (Câu 2)
+    @JoinColumn(name = "wallet_id")
     private Wallet wallet;
 
     public Long getId() {
